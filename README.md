@@ -3,11 +3,11 @@
 Two small apps that sign in with Konvert, and the source of the Connected Apps test page. They use Node.js 22.1 or later and
 nothing else: there are no packages to install.
 
-| Folder        | What it is                                                                                                                      |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `server-app`  | A **Server App**: it has a server, which keeps a client secret. Most products are this kind.                                    |
-| `browser-app` | A **Browser App**: it runs only in the browser, so it has no secret.                                                            |
-| `test-page`   | A page that shows what a sign-in sends, coming soon at `connected-app-test.konvert.dev`. See its [README](test-page/README.md). |
+| Folder        | What it is                                                                                                                                                     |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `server-app`  | A **Server App**: it has a server, which keeps a client secret. Most products are this kind.                                                                   |
+| `browser-app` | A **Browser App**: it runs only in the browser, so it has no secret.                                                                                           |
+| `test-page`   | The page at [connected-app-test.konvert.dev](https://connected-app-test.konvert.dev), which shows what a sign-in sends. See its [README](test-page/README.md). |
 
 The [setup guide](https://docs.konvertapp.com/connected-apps-setup) explains each step. These are samples to read and try,
 not a library: for your own product, use the OpenID Connect library your platform already has.
