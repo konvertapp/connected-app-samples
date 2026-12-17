@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Connected App Test</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Connected App Test</h1>
+      <p>
+        Sign in to a Konvert portal as a Browser App does, and see what the app is sent. If a sign-in works here and not
+        in your app, look at your app. If it fails here too, look at the app's settings in Konvert.
+      </p>
+      <p>
+        First, a portal admin adds this address to the app's Redirect URIs, for as long as you're testing:
+        <code id="redirect-uri"></code>
+      </p>
+      <form id="form">
+        <label for="issuer">Issuer</label>
+        <input
+          id="issuer"
+          name="issuer"
+          required
+          autocomplete="off"
+          spellcheck="false"
+          value="https://auth.konvertapp.com/"
+        />
+        <label for="client-id">Client ID</label>
+        <input
+          id="client-id"
+          name="client-id"
+          required
+          autocomplete="off"
+          spellcheck="false"
+          aria-describedby="client-id-hint"
+        />
+        <small id="client-id-hint">A Browser App's. It has no client secret: never type one here.</small>
+        <label for="scope">Scopes</label>
+        <input id="scope" name="scope" required autocomplete="off" spellcheck="false" value="openid profile email" />
+        <button>Sign In with Konvert</button>
+      </form>
+      <section id="result" aria-live="polite" hidden>
+        <h2 id="status"></h2>
+        <p id="message"></p>
+        <ol id="steps"></ol>
+        <div id="claims"></div>
+      </section>
+      <p class="note">
+        The sign-in opens in a new tab. This page keeps nothing: no cookies, no storage, no analytics, and what it shows
+        is gone when you close or reload it. The only site it calls is Konvert.
+      </p>
+      <noscript>This page needs JavaScript.</noscript>
+    </main>
+  </body>
+</html>

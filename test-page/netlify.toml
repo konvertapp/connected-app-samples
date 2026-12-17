@@ -1,0 +1,23 @@
+# The Connected Apps test page, connected-app-test.konvert.dev: static files, with no build and no functions.
+[build]
+  publish = "public"
+
+[[redirects]]
+  from = "/callback"
+  to = "/callback.html"
+  status = 200
+
+# Only its own files run, and they call only Konvert's issuer (public/issuers.js). Nothing it shows can be markup
+# (Trusted Types), nothing may frame it, and no address it's at, the callback's code above all, is told to anyone.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://auth.konvertapp.com; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types 'none'"
+    Strict-Transport-Security = "max-age=31536000"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Resource-Policy = "same-origin"
+    Permissions-Policy = "camera=(), geolocation=(), microphone=(), payment=()"
+    X-Robots-Tag = "noindex"

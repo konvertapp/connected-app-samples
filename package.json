@@ -1,0 +1,16 @@
+{
+  "name": "connected-app-samples",
+  "private": true,
+  "description": "Sample apps that sign in with Konvert, and the Connected Apps test page",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.1"
+  },
+  "scripts": {
+    "server-app": "node server-app/server.js",
+    "browser-app": "node browser-app/serve.js",
+    "test-page": "node test-page/serve.js",
+    "test": "node --test"
+  }
+}
